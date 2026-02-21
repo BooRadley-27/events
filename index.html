@@ -59,17 +59,19 @@ html, body { background: var(--bg); color: var(--text); font-family: 'DM Sans', 
 .date-range-item strong { color: var(--text-mid); font-weight: 500; }
 .date-range-sep { font-size: 11px; color: var(--text-dim); }
 
-/* ── SETTINGS BUTTON ── */
+/* ── HEADER BUTTONS ── */
+.header-top-row {
+  display: flex; align-items: center; justify-content: flex-end;
+  gap: 8px; margin-bottom: 8px; pointer-events: all;
+}
 .settings-btn, .sync-btn-top {
-  position: fixed; top: calc(var(--safe-top) + 14px); z-index: 200;
   width: 32px; height: 32px;
-  background: rgba(30,30,36,0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  background: rgba(30,30,36,0.85);
   border: 1px solid var(--border); border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   cursor: pointer; transition: opacity 0.25s, transform 0.2s; pointer-events: all;
+  flex-shrink: 0;
 }
-.settings-btn { right: 18px; }
-.sync-btn-top { right: 58px; } /* 32px button + 8px gap + 18px margin */
 .settings-btn:active, .sync-btn-top:active { transform: scale(0.9); }
 .settings-btn.hidden, .sync-btn-top.hidden { opacity: 0; pointer-events: none; }
 .settings-btn svg, .sync-btn-top svg { width: 15px; height: 15px; color: var(--text-mid); }
@@ -327,27 +329,25 @@ html, body { background: var(--bg); color: var(--text); font-family: 'DM Sans', 
 </head>
 <body>
 
-<!-- SYNC BUTTON -->
-<button class="sync-btn-top" id="syncBtnTop" onclick="quickSync()" aria-label="Sync">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 2v6h-6"/>
-    <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/>
-    <path d="M3 22v-6h6"/>
-    <path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
-  </svg>
-</button>
-
-<!-- SETTINGS GEAR -->
-<button class="settings-btn" id="settingsBtn" onclick="showSettings()" aria-label="Settings">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="3"/>
-    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-  </svg>
-</button>
-
 <!-- ════════ MAIN VIEW ════════ -->
 <div class="view active" id="main-view">
   <div class="sticky-header" id="stickyHeader">
+    <div class="header-top-row">
+      <button class="sync-btn-top" id="syncBtnTop" onclick="quickSync()" aria-label="Sync">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 2v6h-6"/>
+          <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/>
+          <path d="M3 22v-6h6"/>
+          <path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
+        </svg>
+      </button>
+      <button class="settings-btn" id="settingsBtn" onclick="showSettings()" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
     <div class="header-hero" id="headerHero">
       <p class="eyebrow">Personal Archive</p>
       <h1 class="hero-title">EVENT <span>DIARY</span></h1>
@@ -518,7 +518,6 @@ window.addEventListener('DOMContentLoaded', async () => {
   }
 
   updateLastSyncLabel();
-  setupScrollWatcher();
   document.getElementById('searchInput').addEventListener('input', onSearchInput);
   // Click outside handled by onDocClick
   document.addEventListener('click', onDocClick);
@@ -611,37 +610,17 @@ function venueDisplayShort(raw) {
 }
 
 // ══════════════════════════════════════════════
-//  SCROLL WATCHER
-// ══════════════════════════════════════════════
-function setupScrollWatcher() {
-  let ticking = false;
-  const hero = document.getElementById('headerHero');
-  const btn = document.getElementById('settingsBtn');
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(() => {
-        btn.classList.toggle('hidden', hero.getBoundingClientRect().bottom < 0);
-        ticking = false;
-      });
-      ticking = true;
-    }
-  }, { passive: true });
-}
-
-// ══════════════════════════════════════════════
 //  VIEWS
 // ══════════════════════════════════════════════
 function showSettings() {
   document.getElementById('main-view').classList.remove('active');
   document.getElementById('settings-view').classList.add('active');
-  document.getElementById('settingsBtn').style.display = 'none';
   window.scrollTo(0,0);
   updateLastSyncLabel();
 }
 function showMain() {
   document.getElementById('settings-view').classList.remove('active');
   document.getElementById('main-view').classList.add('active');
-  document.getElementById('settingsBtn').style.display = '';
   window.scrollTo(0,0);
 }
 
@@ -1085,7 +1064,10 @@ function openArtistsModal() {
       artistMap[key].count++;
     });
   });
-  const sorted = Object.values(artistMap).sort((a,b) => a.display.toLowerCase().localeCompare(b.display.toLowerCase()));
+  const sorted = Object.values(artistMap).sort((a,b) => {
+    const sortKey = s => s.display.replace(/^the\s+/i, '').toLowerCase();
+    return sortKey(a).localeCompare(sortKey(b));
+  });
   const html = sorted.map(({ display, count }) => {
     const idx = window._statItems.length;
     window._statItems.push({ type: 'artist', searchTerm: display });
@@ -1182,11 +1164,13 @@ function openSetlistsModal() {
 //  EVENT DETAIL MODAL
 // ══════════════════════════════════════════════
 let currentModalEventId = null;
+let _modalSearchQuery = null; // search query active when modal was opened
 
 function openModal(id) {
   const e = allEvents.find(ev => ev.id === id);
   if (!e) return;
   currentModalEventId = id;
+  _modalSearchQuery = document.getElementById('searchInput').value.trim() || null;
   const { month, day, year } = formatDateParts(e.date);
   const hasSetlist = !!(e.setlist && e.setlist.trim());
   const artists = parseArtists(e.artists);
@@ -1269,6 +1253,13 @@ function closeModal() {
   document.getElementById('detailModal').classList.remove('open');
   document.body.style.overflow = '';
   currentModalEventId = null;
+  if (_modalSearchQuery) {
+    const input = document.getElementById('searchInput');
+    input.value = _modalSearchQuery;
+    document.getElementById('searchClear').classList.add('visible');
+    filterEventsBySearch(_modalSearchQuery);
+  }
+  _modalSearchQuery = null;
 }
 function closeModalIfOutside(e) {
   if (e.target === document.getElementById('detailModal')) closeModal();
@@ -1607,13 +1598,13 @@ function onSearchInput(e) {
 function onDocClick(e) {
   const input = document.getElementById('searchInput');
   const clearBtn = document.getElementById('searchClear');
-  // If click is outside search input and clear button → clear
-  if (e.target !== input && e.target !== clearBtn && !clearBtn.contains(e.target)) {
-    if (input.value.trim()) {
-      input.value = '';
-      clearBtn.classList.remove('visible');
-      renderAll();
-    }
+  // Don't clear if clicking inside search UI or on an event card
+  if (e.target === input || e.target === clearBtn || clearBtn.contains(e.target)) return;
+  if (e.target.closest('.event-card')) return;
+  if (input.value.trim()) {
+    input.value = '';
+    clearBtn.classList.remove('visible');
+    renderAll();
   }
 }
 function clearSearch() {
