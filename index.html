@@ -39,13 +39,13 @@ html, body { background: var(--bg); color: var(--text); font-family: 'DM Sans', 
 
 /* ── STICKY HEADER ── */
 .sticky-header {
-  /* No longer sticky - scrolls with content */
   padding: calc(var(--safe-top) + 16px) 20px 12px;
   pointer-events: none;
 }
 
 /* ── HERO ── */
-.header-hero { transition: all 0.3s ease; overflow: hidden; pointer-events: all; }
+.header-hero { transition: all 0.3s ease; pointer-events: all; }
+.header-hero::after { content: ''; display: table; clear: both; }
 .eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 4px; }
 .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(52px,14vw,72px); line-height: 0.92; letter-spacing: 0.02em; margin-bottom: 10px; }
 .hero-title span { color: var(--gold); }
@@ -61,8 +61,9 @@ html, body { background: var(--bg); color: var(--text); font-family: 'DM Sans', 
 
 /* ── HEADER BUTTONS ── */
 .header-top-row {
-  display: flex; align-items: center; justify-content: flex-end;
-  gap: 8px; margin-bottom: 8px; pointer-events: all;
+  float: right; display: flex; align-items: center;
+  gap: 8px; pointer-events: all;
+  margin-left: 8px;
 }
 .settings-btn, .sync-btn-top {
   width: 32px; height: 32px;
@@ -190,6 +191,18 @@ html, body { background: var(--bg); color: var(--text); font-family: 'DM Sans', 
 }
 .sync-btn:active { opacity: 0.8; transform: scale(0.98); }
 .sync-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.sync-btn-secondary {
+  width: 100%; background: var(--surface2); color: var(--text-mid); font-family: 'DM Sans', sans-serif;
+  font-weight: 600; font-size: 14px; letter-spacing: 0.04em; padding: 13px; border-radius: 10px;
+  border: 1px solid var(--border); cursor: pointer; transition: opacity 0.2s, background 0.15s;
+  display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px;
+}
+.sync-btn-secondary:active { background: rgba(255,255,255,0.08); }
+.load-new-panel {
+  display: none; margin-top: 14px; padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.load-new-panel.open { display: block; }
 .sync-status { margin-top: 12px; font-size: 13px; border-radius: 8px; padding: 10px 12px; display: none; }
 .sync-status.success { display: block; background: rgba(92,224,138,0.1); color: var(--green); border: 1px solid rgba(92,224,138,0.2); }
 .sync-status.error { display: block; background: rgba(224,92,92,0.1); color: var(--red); border: 1px solid rgba(224,92,92,0.2); white-space: pre-wrap; word-break: break-word; font-size: 12px; }
@@ -332,23 +345,23 @@ html, body { background: var(--bg); color: var(--text); font-family: 'DM Sans', 
 <!-- ════════ MAIN VIEW ════════ -->
 <div class="view active" id="main-view">
   <div class="sticky-header" id="stickyHeader">
-    <div class="header-top-row">
-      <button class="sync-btn-top" id="syncBtnTop" onclick="quickSync()" aria-label="Sync">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 2v6h-6"/>
-          <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/>
-          <path d="M3 22v-6h6"/>
-          <path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
-        </svg>
-      </button>
-      <button class="settings-btn" id="settingsBtn" onclick="showSettings()" aria-label="Settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"/>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-        </svg>
-      </button>
-    </div>
     <div class="header-hero" id="headerHero">
+      <div class="header-top-row">
+        <button class="sync-btn-top" id="syncBtnTop" onclick="quickSync()" aria-label="Sync">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 2v6h-6"/>
+            <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/>
+            <path d="M3 22v-6h6"/>
+            <path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
+          </svg>
+        </button>
+        <button class="settings-btn" id="settingsBtn" onclick="showSettings()" aria-label="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
       <p class="eyebrow">Personal Archive</p>
       <h1 class="hero-title">EVENT <span>DIARY</span></h1>
       <div class="date-range-strip" id="dateRangeStrip">
@@ -396,14 +409,24 @@ html, body { background: var(--bg); color: var(--text); font-family: 'DM Sans', 
   <div class="settings-section">
     <p class="settings-section-label">Data Source</p>
     <div class="settings-card">
-      <p class="settings-card-title">Google Sheet URL</p>
-      <p class="settings-card-body">Paste the published CSV URL of your Google Sheet below, then tap Sync. Your data will be preserved until you sync again.</p>
+      <p class="settings-card-title">Google Sheet</p>
+      <p class="settings-card-body">Sync your events from your connected Google Sheet, or load a different one.</p>
       <div class="url-input-wrap">
-        <input type="url" class="url-input" id="sheetUrlInput" placeholder="https://docs.google.com/spreadsheets/d/…/pub?output=csv">
-        <button class="sync-btn" id="syncBtn" onclick="syncSheet()">
+        <button class="sync-btn" id="syncBtn" onclick="syncExisting()">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
-          Sync Google Sheet
+          Sync Existing Google Sheet
         </button>
+        <button class="sync-btn-secondary" id="loadNewBtn" onclick="toggleLoadNew()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          Load New Google Sheet
+        </button>
+        <div class="load-new-panel" id="loadNewPanel">
+          <input type="url" class="url-input" id="sheetUrlInput" placeholder="https://docs.google.com/spreadsheets/d/…/pub?output=csv">
+          <button class="sync-btn" id="loadNewSyncBtn" onclick="syncNewSheet()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+            Load New Google Sheet
+          </button>
+        </div>
         <div class="sync-status" id="syncStatus"></div>
         <p class="last-sync-info" id="lastSyncInfo"></p>
       </div>
@@ -501,16 +524,17 @@ function load(key) {
 // ══════════════════════════════════════════════
 window.addEventListener('DOMContentLoaded', async () => {
   const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTbDktqpGqlQh20V-1MrB6ppZ0E1HzxdRKbjCVdpT1sIzHoBeAGQQD8BjNoAiA8FnWqJv12fqiO5Ov9/pub?output=csv';
-  const savedUrl = load(STORAGE_KEYS.sheetUrl) || DEFAULT_SHEET_URL;
-  document.getElementById('sheetUrlInput').value = savedUrl;
+  // Ensure a default URL is saved if none exists yet (used by syncExisting/quickSync)
+  if (!load(STORAGE_KEYS.sheetUrl)) {
+    save(STORAGE_KEYS.sheetUrl, DEFAULT_SHEET_URL);
+  }
 
   const savedEvents = load(STORAGE_KEYS.events);
+  const savedUrl = load(STORAGE_KEYS.sheetUrl);
   if (savedEvents && savedEvents.length) {
-    // Valid v3 cache — load instantly
     allEvents = savedEvents;
     renderAll();
   } else if (savedUrl) {
-    // No v3 cache but we have a URL — auto-re-fetch silently
     showLoadingState();
     await autoResync(savedUrl);
   } else {
@@ -519,8 +543,6 @@ window.addEventListener('DOMContentLoaded', async () => {
 
   updateLastSyncLabel();
   document.getElementById('searchInput').addEventListener('input', onSearchInput);
-  // Click outside handled by onDocClick
-  document.addEventListener('click', onDocClick);
 });
 
 
@@ -812,85 +834,109 @@ async function fetchCsvText(csvUrl) {
 
 async function quickSync() {
   const btn = document.getElementById('syncBtnTop');
-  if (!btn) return;
-  
-  // Add spinning animation
-  btn.classList.add('syncing');
-  btn.disabled = true;
-  
-  const urlInput = document.getElementById('sheetUrlInput');
-  const savedUrl = load(STORAGE_KEYS.sheetUrl);
-  
-  if (!savedUrl) {
-    btn.classList.remove('syncing');
-    btn.disabled = false;
-    alert('No sheet URL configured. Please go to Settings to set up your Google Sheet.');
-    return;
-  }
-  
-  // Temporarily set the input value for syncSheet to read
-  const originalValue = urlInput.value;
-  urlInput.value = savedUrl;
-  
-  // Call the existing sync function
-  await syncSheet();
-  
-  // Restore original value and remove spinner
-  urlInput.value = originalValue;
-  btn.classList.remove('syncing');
-  btn.disabled = false;
+  if (btn) { btn.classList.add('syncing'); btn.disabled = true; }
+  await syncExisting(true);
+  if (btn) { btn.classList.remove('syncing'); btn.disabled = false; }
 }
 
-async function syncSheet() {
-  // Clear any legacy cached data from older app versions
-  ['eventdiary_events_v2','eventdiary_events','eventdiary_lastsync','eventdiary_setlists_v2','eventdiary_setlists'].forEach(k => {
-    try { localStorage.removeItem(k); } catch(e) {}
-  });
+// Sync using the already-saved URL (no UI input needed)
+async function syncExisting(fromTopBtn = false) {
+  const savedUrl = load(STORAGE_KEYS.sheetUrl);
+  if (!savedUrl) {
+    showSyncStatus('error', 'No sheet URL saved yet. Use "Load New Google Sheet" to set one up.');
+    return;
+  }
 
-  const urlInput = document.getElementById('sheetUrlInput');
   const btn = document.getElementById('syncBtn');
-  const rawUrl = urlInput.value.trim();
-  if (!rawUrl) { showSyncStatus('error','Please enter a Google Sheet URL first.'); return; }
+  if (!fromTopBtn && btn) { btn.disabled = true; btn.innerHTML = `<span class="spinner"></span> Syncing…`; }
+  document.getElementById('syncStatus').className = 'sync-status';
+  document.getElementById('syncStatus').style.display = 'none';
 
+  await _doSync(savedUrl, fromTopBtn);
+
+  if (!fromTopBtn && btn) {
+    btn.disabled = false;
+    btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg> Sync Existing Google Sheet`;
+  }
+}
+
+// Toggle the "Load New" panel open/closed
+function toggleLoadNew() {
+  const panel = document.getElementById('loadNewPanel');
+  const isOpen = panel.classList.toggle('open');
+  const btn = document.getElementById('loadNewBtn');
+  if (isOpen) {
+    btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg> Cancel`;
+    document.getElementById('sheetUrlInput').focus();
+  } else {
+    btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Load New Google Sheet`;
+    document.getElementById('sheetUrlInput').value = '';
+    document.getElementById('syncStatus').className = 'sync-status';
+    document.getElementById('syncStatus').style.display = 'none';
+  }
+}
+
+// Sync from the new URL typed into the input field
+async function syncNewSheet() {
+  const urlInput = document.getElementById('sheetUrlInput');
+  const rawUrl = urlInput.value.trim();
+  if (!rawUrl) { showSyncStatus('error', 'Please paste a Google Sheet URL first.'); return; }
+
+  const btn = document.getElementById('loadNewSyncBtn');
   btn.disabled = true;
   btn.innerHTML = `<span class="spinner"></span> Syncing…`;
   document.getElementById('syncStatus').className = 'sync-status';
   document.getElementById('syncStatus').style.display = 'none';
 
+  await _doSync(rawUrl, false);
+
+  btn.disabled = false;
+  btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg> Load New Google Sheet`;
+
+  // On success, collapse the panel
+  if (document.getElementById('syncStatus').classList.contains('success')) {
+    setTimeout(() => {
+      document.getElementById('loadNewPanel').classList.remove('open');
+      const loadBtn = document.getElementById('loadNewBtn');
+      loadBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Load New Google Sheet`;
+      urlInput.value = '';
+    }, 1500);
+  }
+}
+
+// Core sync logic shared by both paths
+async function _doSync(rawUrl, silent) {
+  ['eventdiary_events_v2','eventdiary_events','eventdiary_lastsync','eventdiary_setlists_v2','eventdiary_setlists'].forEach(k => {
+    try { localStorage.removeItem(k); } catch(e) {}
+  });
   try {
     const csvUrl = buildCsvUrl(rawUrl);
-    showSyncStatus('info', 'Fetching data…');
+    if (!silent) showSyncStatus('info', 'Fetching data…');
     const { text, via } = await fetchCsvText(csvUrl);
-    // Decode base64 data URI if proxy returned one (belt-and-suspenders)
     const cleanText = decodeProxyResponse(text);
     if (cleanText.trim().startsWith('<!') || cleanText.trim().startsWith('<html')) {
       throw new Error('Got an HTML page instead of CSV. The sheet may not be published yet.\nGo to File → Share → Publish to web → choose CSV → Publish.');
     }
     const rows = parseCSV(cleanText);
-    // Debug: show what we got if parsing fails
     if (rows.length < 2) {
       const preview = cleanText.substring(0, 300).replace(/\r/g, '').replace(/\n/g, '↵');
-      throw new Error(`Sheet appears empty or only has a header row.\n\nGot ${rows.length} row(s). Text preview:\n${preview}\n\nMake sure your sheet tab has data rows below the header, and that the URL points to the correct sheet tab.`);
+      throw new Error(`Sheet appears empty or only has a header row.\n\nGot ${rows.length} row(s). Text preview:\n${preview}`);
     }
     const events = rowsToEvents(rows);
     if (!events.length) {
       const found = rows[0].join(' | ');
-      throw new Error(`No valid events found.\nHeaders detected: "${found}"\nExpected headers: Date | Artist(s) | Venue | Attended With | Type | Notes | Setlist`);
+      throw new Error(`No valid events found.\nHeaders detected: "${found}"\nExpected: Date | Artist(s) | Venue | Attended With | Type | Notes | Setlist`);
     }
     allEvents = events;
     save(STORAGE_KEYS.events, events);
     save(STORAGE_KEYS.sheetUrl, csvUrl);
     save(STORAGE_KEYS.lastSync, new Date().toISOString());
-    urlInput.value = csvUrl;
-    showSyncStatus('success', `✓ Synced ${events.length} event${events.length !== 1 ? 's' : ''} (via ${via}).`);
+    if (!silent) showSyncStatus('success', `✓ Synced ${events.length} event${events.length !== 1 ? 's' : ''} (via ${via}).`);
     updateLastSyncLabel();
     renderAll();
   } catch(err) {
-    showSyncStatus('error', err.message);
+    if (!silent) showSyncStatus('error', err.message);
   }
-
-  btn.disabled = false;
-  btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg> Sync Google Sheet`;
 }
 
 function showSyncStatus(type, msg) {
@@ -1243,7 +1289,9 @@ function openModal(id) {
   } else if (setlistUrls.length > 1) {
     const eventArtists = parseArtists(e.artists);
     setlistUrls.forEach((url, i) => {
-      const artist = eventArtists[i] || eventArtists[0];
+      // Derive the artist name from the URL slug itself, falling back to positional match
+      const artistFromUrl = extractArtistFromSetlistUrl(url, eventArtists);
+      const artist = artistFromUrl || eventArtists[i] || eventArtists[0];
       loadSetlistInto(`setlistCol${i}`, url, [artist]);
     });
   }
@@ -1363,14 +1411,19 @@ function extractArtistFromSetlistUrl(url, eventArtists) {
     .map(w => w.charAt(0).toUpperCase() + w.slice(1))
     .join(' ');
   
-  // If we have event artists, try to find a case-insensitive match
-  // This preserves proper capitalization and punctuation (e.g., "The Academy Is...")
+  // Normalize a string for comparison: lowercase, remove all non-alphanumeric
+  const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const slugNorm = norm(slugTitle);
+
+  // If we have event artists, try to find a match
   if (eventArtists && eventArtists.length) {
-    const found = eventArtists.find(a => 
-      a.toLowerCase().replace(/[^a-z0-9]/g, '') === 
-      slugTitle.toLowerCase().replace(/[^a-z0-9]/g, '')
-    );
-    if (found) return found;
+    // First pass: exact normalized match
+    const exact = eventArtists.find(a => norm(a) === slugNorm);
+    if (exact) return exact;
+
+    // Second pass: slug starts with the artist name (handles "loufest-2016" matching "Loufest 2016:")
+    const startsWith = eventArtists.find(a => slugNorm.startsWith(norm(a)) || norm(a).startsWith(slugNorm));
+    if (startsWith) return startsWith;
   }
   
   return slugTitle;
@@ -1516,33 +1569,15 @@ function renderSetlistHTML(parsed, url, artists) {
       <p class="setlist-source" style="margin-top:6px"><a class="setlist-link" href="${escHtml(url)}" target="_blank">View on setlist.fm</a></p>`;
   }
 
-  // Header logic:
-  // 1. Try to extract artist from the setlist.fm URL itself
-  // 2. If that fails or it's a single-artist show, just say "SETLIST"
-  // 3. For multi-column views, use the passed artist name
+  // Header: always use the artist name extracted from the URL slug when available.
+  // Fall back to "SETLIST" for single-artist events where the name is already obvious.
   let headerText = 'SETLIST';
   const urlArtist = extractArtistFromSetlistUrl(url, artists);
-  
-  if (artists && artists.length === 1) {
-    // Single artist OR multi-column
-    if (artists._isMultiCol) {
-      // Multi-column: show the passed artist name
-      headerText = `SETLIST — ${escHtml(artists[0].toUpperCase())}`;
-    } else if (urlArtist) {
-      // Single-artist show but URL has artist → shouldn't happen, just show SETLIST
-      headerText = 'SETLIST';
-    }
-    // else: single-artist show, just "SETLIST"
-  } else if (artists && artists.length > 1) {
-    // Multi-artist show: use URL artist if available, otherwise show all
-    if (urlArtist) {
-      headerText = `SETLIST — ${escHtml(urlArtist.toUpperCase())}`;
-    } else {
-      headerText = `SETLIST — ${escHtml(artists.join(', ').toUpperCase())}`;
-    }
-  } else if (urlArtist) {
-    // No artists passed but URL has artist (fallback)
+
+  if (urlArtist) {
     headerText = `SETLIST — ${escHtml(urlArtist.toUpperCase())}`;
+  } else if (artists && artists._isMultiCol && artists.length === 1) {
+    headerText = `SETLIST — ${escHtml(artists[0].toUpperCase())}`;
   }
   let html = `<div class="setlist-band-header">${headerText}</div>`;
 
@@ -1595,18 +1630,6 @@ function onSearchInput(e) {
   searchDebounce = setTimeout(() => performSearch(val), 180);
 }
 // onSearchBlur intentionally removed — onDocClick handles clearing on outside click
-function onDocClick(e) {
-  const input = document.getElementById('searchInput');
-  const clearBtn = document.getElementById('searchClear');
-  // Don't clear if clicking inside search UI or on an event card
-  if (e.target === input || e.target === clearBtn || clearBtn.contains(e.target)) return;
-  if (e.target.closest('.event-card')) return;
-  if (input.value.trim()) {
-    input.value = '';
-    clearBtn.classList.remove('visible');
-    renderAll();
-  }
-}
 function clearSearch() {
   document.getElementById('searchInput').value = '';
   document.getElementById('searchClear').classList.remove('visible');
